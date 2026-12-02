@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>破解基地下载网_资源下载站评测_软件资源社区</title>
+<meta name="description" content="破解基地下载网是聚焦软件资源、游戏补丁与工具合集的内容社区，提供安装包分类索引、版本更新动态、下载安全指南、社区评测与常见问题解答，适合软件爱好者和资源整理者。">
+<meta name="keywords" content="软件资源站,游戏补丁下载,工具合集,版本更新,安装包索引">
+<style>
+:root{
+  --bg:#0d1117;
+  --bg-soft:#121924;
+  --panel:#161f2c;
+  --panel-2:#1b2635;
+  --line:#26344a;
+  --line-soft:#1f2b3d;
+  --text:#e6edf6;
+  --text-2:#a9b8cc;
+  --text-3:#7d8fa6;
+  --brand:#3fb6ff;
+  --brand-2:#7ee0c3;
+  --accent:#ffb347;
+  --danger:#ff6b6b;
+  --radius:12px;
+  --radius-sm:8px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --sticky-h:104px;
+  --maxw:1360px;
+  --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:20px}
+img{max-width:100%;display:block}
+:target{scroll-margin-top:calc(var(--sticky-h) + 16px)}
+[id]{scroll-margin-top:calc(var(--sticky-h) + 16px)}
+
+/* 吸顶公告条 */
+.announce{
+  position:sticky;top:0;z-index:60;
+  background:linear-gradient(90deg,#12233a,#152a45 45%,#12233a);
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+.announce-inner{
+  max-width:var(--maxw);margin:0 auto;padding:7px 20px;
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  color:var(--text-2);
+}
+.announce .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--brand-2);
+  box-shadow:0 0 0 3px rgba(126,224,195,.18);flex:none;
+}
+.announce strong{color:var(--text)}
+.announce a{color:var(--brand)}
+
+/* 页头 */
+.header{
+  position:sticky;top:33px;z-index:55;
+  background:rgba(13,17,23,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:var(--maxw);margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand svg{flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-text b{font-size:17px;letter-spacing:.5px;color:var(--text)}
+.brand-text span{font-size:11px;color:var(--text-3);letter-spacing:1.5px}
+.nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.nav a{
+  color:var(--text-2);font-size:14px;padding:6px 11px;border-radius:20px;
+  border:1px solid transparent;transition:.18s;
+}
+.nav a:hover{color:var(--text);background:var(--panel);border-color:var(--line-soft);text-decoration:none}
+.nav a:focus-visible,.btn:focus-visible,.chip:focus-visible,.cat-btn:focus-visible{
+  outline:2px solid var(--brand);outline-offset:2px;
+}
+.header-tools{display:flex;align-items:center;gap:10px;flex:none}
+.search{
+  display:flex;align-items:center;gap:6px;background:var(--panel);
+  border:1px solid var(--line);border-radius:20px;padding:5px 12px;
+}
+.search input{
+  background:transparent;border:0;outline:none;color:var(--text);
+  font-size:13px;width:150px;font-family:var(--font);
+}
+.search input::placeholder{color:var(--text-3)}
+.search button{
+  background:none;border:0;color:var(--brand);cursor:pointer;font-size:13px;padding:0;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  border-radius:20px;padding:7px 16px;font-size:14px;border:1px solid transparent;
+  font-family:var(--font);transition:.18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#2a86d6);color:#05121f;font-weight:700}
+.btn-primary:hover{filter:brightness(1.1);text-decoration:none}
+.btn-ghost{background:var(--panel);color:var(--text-2);border-color:var(--line)}
+.btn-ghost:hover{color:var(--text);border-color:var(--brand);text-decoration:none}
+
+/* 首屏 */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 380px at 12% -10%,rgba(63,182,255,.16),transparent 70%),
+    radial-gradient(700px 340px at 88% 0%,rgba(126,224,195,.12),transparent 70%),
+    var(--bg-soft);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  max-width:var(--maxw);margin:0 auto;padding:44px 20px 40px;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:2px;
+  color:var(--brand-2);border:1px solid rgba(126,224,195,.3);border-radius:20px;
+  padding:4px 12px;margin-bottom:16px;background:rgba(126,224,195,.06);
+}
+.hero h1{
+  font-size:clamp(28px,3.6vw,42px);letter-spacing:1px;
+  background:linear-gradient(120deg,#fff,#8fd4ff 60%,#7ee0c3);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:14px;
+}
+.hero-lead{color:var(--text-2);font-size:15.5px;max-width:560px;margin-bottom:22px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats b{font-size:20px;color:var(--brand-2)}
+.hero-stats span{font-size:12px;color:var(--text-3)}
+.hero-visual{position:relative;min-height:280px}
+.hero-visual svg{width:100%;height:auto;filter:drop-shadow(0 12px 30px rgba(0,0,0,.5))}
+
+/* 布局容器 */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.layout{
+  display:grid;grid-template-columns:200px minmax(0,1fr) 280px;
+  gap:28px;padding:34px 0 60px;align-items:start;
+}
+.layout.has-search .main{min-height:200px}
+
+/* 章节通用 */
+section.block{margin-bottom:46px}
+.block-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.block-head h2{font-size:21px;letter-spacing:.5px}
+.block-head .bar{width:26px;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--brand),var(--brand-2));flex:none;transform:translateY(-4px)}
+.block-sub{color:var(--text-3);font-size:13.5px;margin-bottom:20px}
+
+/* 左频道栏 */
+.side-left{
+  position:sticky;top:calc(var(--sticky-h) + 12px);
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 12px;
+}
+.side-left h3{font-size:13px;color:var(--text-3);letter-spacing:2px;margin-bottom:10px;padding-left:6px}
+.chan{display:flex;flex-direction:column;gap:2px}
+.chan a{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  color:var(--text-2);font-size:14px;padding:7px 10px;border-radius:var(--radius-sm);
+  border-left:2px solid transparent;
+}
+.chan a:hover{background:var(--panel-2);color:var(--text);text-decoration:none;border-left-color:var(--brand)}
+.chan a em{font-style:normal;font-size:11px;color:var(--text-3)}
+
+/* 右辅助栏 */
+.side-right{display:flex;flex-direction:column;gap:20px;position:sticky;top:calc(var(--sticky-h) + 12px)}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;
+}
+.panel h3{font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:8px;color:var(--text)}
+.panel h3::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--brand);display:inline-block}
+.rank-list{list-style:none;padding:0;margin:0;counter-reset:rk}
+.rank-list li{counter-increment:rk;display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:13.5px}
+.rank-list li:last-child{border-bottom:0}
+.rank-list li::before{
+  content:counter(rk);flex:none;width:20px;height:20px;border-radius:6px;
+  background:var(--panel-2);color:var(--text-3);font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;margin-top:3px;
+}
+.rank-list li:nth-child(-n+3)::before{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#05121f}
+.rank-list a{color:var(--text-2);font-size:13.5px}
+.rank-list a:hover{color:var(--brand)}
+.rank-list .meta{display:block;font-size:11.5px;color:var(--text-3)}
+.update-feed{list-style:none;padding:0;margin:0;font-size:13px}
+.update-feed li{padding:7px 0;border-bottom:1px dashed var(--line-soft);color:var(--text-2)}
+.update-feed li:last-child{border-bottom:0}
+.update-feed time{color:var(--brand-2);font-size:11.5px;margin-right:6px}
+
+/* 概览 */
+.overview{
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;
+}
+.overview p{color:var(--text-2);font-size:14.8px;line-height:1.9}
+.overview p:last-child{margin-bottom:0}
+.overview strong{color:var(--brand-2);font-weight:600}
+
+/* 精选卡片 */
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.22s;
+}
+.card:hover{transform:translateY(-3px);border-color:#33506f;box-shadow:var(--shadow)}
+.card-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--panel-2)}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:.3s}
+.card:hover .card-img img{transform:scale(1.05)}
+.card-badge{
+  position:absolute;top:10px;left:10px;font-size:11px;padding:3px 9px;border-radius:20px;
+  background:rgba(5,18,31,.82);color:var(--brand-2);border:1px solid rgba(126,224,195,.4);
+  backdrop-filter:blur(4px);
+}
+.card-body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-size:16px;color:var(--text)}
+.card-desc{font-size:13.2px;color:var(--text-3);line-height:1.7;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{
+  font-size:11.5px;padding:2px 8px;border-radius:5px;color:var(--brand);
+  background:rgba(63,182,255,.09);border:1px solid rgba(63,182,255,.2);
+}
+.card-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-3);border-top:1px solid var(--line-soft);padding-top:9px}
+.score{color:var(--accent);font-weight:700}
+
+/* 最新更新列表 */
+.feed-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.feed-item{
+  display:flex;gap:12px;align-items:flex-start;padding:11px 13px;
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius-sm);
+}
+.feed-item time{flex:none;font-size:12px;color:var(--brand-2);width:64px;padding-top:2px}
+.feed-item div{min-width:0}
+.feed-item b{font-size:14px;color:var(--text);display:block}
+.feed-item span{font-size:12.5px;color:var(--text-3);display:block;line-height:1.6}
+
+/* 分类入口 */
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cat-btn{
+  display:flex;flex-direction:column;gap:6px;padding:16px;cursor:pointer;text-align:left;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  color:var(--text);font-family:var(--font);transition:.2s;
+}
+.cat-btn:hover{border-color:var(--brand);background:var(--panel-2)}
+.cat-btn.active{border-color:var(--brand-2);background:linear-gradient(160deg,rgba(126,224,195,.12),var(--panel))}
+.cat-btn b{font-size:15px}
+.cat-btn span{font-size:12px;color:var(--text-3);line-height:1.6}
+.filter-note{font-size:13px;color:var(--text-3);margin-bottom:14px}
+.filter-note b{color:var(--brand-2)}
+.no-result{display:none;padding:26px;text-align:center;color:var(--text-3);border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* 深度解析 */
+.deep{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 30px;
+}
+.deep h3{font-size:17px;margin:26px 0 10px;color:var(--brand-2);padding-left:12px;border-left:3px solid var(--brand)}
+.deep h3:first-of-type{margin-top:4px}
+.deep p{color:var(--text-2);font-size:14.6px;line-height:1.92}
+.deep ul li{color:var(--text-2);font-size:14.4px;margin-bottom:6px}
+.deep .hl{color:var(--text);font-weight:600}
+.compare{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:13.6px}
+.compare th,.compare td{border:1px solid var(--line);padding:9px 12px;text-align:left;color:var(--text-2)}
+.compare th{background:var(--panel-2);color:var(--text);font-weight:600}
+
+/* 体验路径 */
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;counter-reset:st}
+.step{
+  position:relative;padding:18px 18px 16px 58px;background:var(--panel);
+  border:1px solid var(--line);border-radius:var(--radius);
+}
+.step::before{
+  counter-increment:st;content:counter(st,decimal-leading-zero);
+  position:absolute;left:16px;top:16px;font-size:20px;font-weight:800;
+  color:transparent;-webkit-text-stroke:1px var(--brand);letter-spacing:0;
+}
+.step b{display:block;font-size:15px;margin-bottom:6px}
+.step p{font-size:13.4px;color:var(--text-3);margin:0;line-height:1.75}
+
+/* FAQ */
+.faq details{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:0;margin-bottom:10px;overflow:hidden;
+}
+.faq summary{
+  cursor:pointer;padding:14px 18px;font-size:14.6px;font-weight:600;color:var(--text);
+  list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-size:18px;font-weight:400;flex:none;transition:.2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open] summary{color:var(--brand-2)}
+.faq .ans{padding:0 18px 16px;color:var(--text-2);font-size:13.8px;line-height:1.85}
+
+/* 评论 */
+.comments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmt{
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius-sm);
+  padding:13px 15px;
+}
+.cmt-head{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.avatar{
+  width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#05121f;
+}
+.cmt-head b{font-size:13.4px;color:var(--text)}
+.cmt-head time{font-size:11.5px;color:var(--text-3);margin-left:auto}
+.cmt p{font-size:13.4px;color:var(--text-2);margin:0;line-height:1.75}
+
+/* 资讯 */
+.news-list{display:flex;flex-direction:column;gap:12px}
+.news-item{
+  display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius-sm);
+  padding:12px;align-items:center;
+}
+.news-item img{width:140px;height:88px;object-fit:cover;border-radius:6px;background:var(--panel-2)}
+.news-item h3{font-size:15px;margin-bottom:5px}
+.news-item p{font-size:13px;color:var(--text-3);margin:0 0 5px;line-height:1.65}
+.news-item time{font-size:11.5px;color:var(--brand-2)}
+
+/* 相关推荐标签 */
+.tag-index{display:flex;flex-wrap:wrap;gap:10px}
+.tag-index a{
+  display:inline-flex;align-items:center;gap:6px;font-size:13.4px;padding:8px 15px;
+  border-radius:20px;background:var(--panel);border:1px solid var(--line);color:var(--text-2);
+}
+.tag-index a:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.tag-index a em{font-style:normal;font-size:11px;color:var(--text-3)}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:24px;margin:0;list-style:none}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--brand),transparent)}
+.timeline li{position:relative;padding-bottom:16px}
+.timeline li::before{content:"";position:absolute;left:-24px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--panel);border:2px solid var(--brand)}
+.timeline b{display:block;font-size:14px;margin-bottom:3px}
+.timeline time{font-size:11.5px;color:var(--brand-2);margin-right:8px}
+.timeline span{font-size:13px;color:var(--text-3)}
+
+/* 页尾 */
+.footer{background:#0a0f16;border-top:1px solid var(--line);padding:40px 0 26px;margin-top:20px}
+.footer-inner{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:30px}
+.footer h4{font-size:13px;color:var(--text-3);letter-spacing:1.5px;margin-bottom:12px}
+.footer ul{list-style:none;padding:0;margin:0}
+.footer ul li{margin-bottom:7px}
+.footer ul a{color:var(--text-2);font-size:13.4px}
+.footer ul a:hover{color:var(--brand)}
+.footer-about p{font-size:13.2px;color:var(--text-3);line-height:1.8;max-width:300px}
+.footer-bottom{border-top:1px solid var(--line-soft);padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.4px;color:var(--text-3)}
+
+/* 响应式 */
+@media (max-width:1180px){
+  .layout{grid-template-columns:180px minmax(0,1fr)}
+  .side-right{grid-column:1 / -1;position:static;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1024px){
+  :root{--sticky-h:96px}
+  .hero-inner{grid-template-columns:1fr;gap:26px}
+  .hero-visual{order:-1;min-height:0;max-width:420px}
+  .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feed-list{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .side-left{position:static;order:2}
+  .chan{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .chan a{border-left:0;border:1px solid var(--line);border-radius:20px;padding:5px 12px}
+  .chan a:hover{border-left-color:var(--line)}
+  .side-right{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:740px){
+  .header-inner{padding:9px 14px;gap:10px}
+  .nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .nav a{white-space:nowrap}
+  .search input{width:110px}
+  .hero-inner{padding:30px 16px 28px}
+  .wrap{padding:0 14px}
+  .layout{padding:24px 0 40px;gap:22px}
+  .card-grid,.comments,.cat-grid{grid-template-columns:1fr}
+  .news-item{grid-template-columns:1fr}
+  .news-item img{width:100%;height:150px}
+  .deep{padding:20px 18px}
+  .overview{padding:18px}
+  .announce-inner{padding:6px 14px;font-size:12px}
+  .hero-stats{gap:18px}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- 吸顶公告条 -->
+<div class="announce">
+  <div class="announce-inner">
+    <span class="dot" aria-hidden="true"></span>
+    <span><strong>11 月 25 日更新：</strong>新增 12 个工具安装包索引、6 条补丁版本记录，<a href="/#updates">查看全部更新</a></span>
+  </div>
+</div>
+
+<!-- 页头 -->
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="/#top" aria-label="破解基地下载网首页">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="31" height="31" rx="9" stroke="#3fb6ff" stroke-width="1.6"/>
+        <path d="M11 22.5V13l6 4.2L23 13v9.5" stroke="#7ee0c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="17" cy="24.6" r="1.4" fill="#3fb6ff"/>
+      </svg>
+      <span class="brand-text">
+        <b>破解基地下载网</b>
+        <span>RESOURCE ARCHIVE</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#overview">站内概览</a>
+      <a href="/#picks">精选资源</a>
+      <a href="/#updates">更新动态</a>
+      <a href="/#cats">分类索引</a>
+      <a href="/#deep">深度解析</a>
+      <a href="/#guide">体验指南</a>
+      <a href="/#faq">常见问题</a>
+      <a href="/#news">相关资讯</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search">
+        <input type="search" id="siteSearch" placeholder="搜索工具 / 补丁 / 版本" aria-label="站内搜索">
+        <button type="button" id="searchBtn">查找</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 首屏 -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-tag">软件资源 · 版本索引 · 社区评测</span>
+      <h1>破解基地下载网</h1>
+      <p class="hero-lead">把散落在论坛、网盘和压缩包说明里的软件资源整理成可检索的索引：安装包分类、补丁版本记录、工具合集清单与安全校验说明，都在同一处对照查看。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/#picks">浏览精选资源</a>
+        <a class="btn btn-ghost" href="/#guide">查看体验指南</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>1,286</b><span>已索引条目</span></div>
+        <div><b>48</b><span>本周新增记录</span></div>
+        <div><b>9</b><span>资源分类频道</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 420 300" role="presentation">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3fb6ff" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#7ee0c3" stop-opacity=".75"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1b2635"/>
+            <stop offset="1" stop-color="#121924"/>
+          </linearGradient>
+        </defs>
+        <rect x="26" y="34" width="368" height="232" rx="16" fill="url(#g2)" stroke="#26344a"/>
+        <rect x="26" y="34" width="368" height="38" rx="16" fill="#161f2c"/>
+        <rect x="26" y="58" width="368" height="14" fill="#161f2c"/>
+        <circle cx="50" cy="53" r="4" fill="#ff6b6b"/>
+        <circle cx="64" cy="53" r="4" fill="#ffb347"/>
+        <circle cx="78" cy="53" r="4" fill="#7ee0c3"/>
+        <g stroke="#26344a" stroke-width="1">
+          <line x1="120" y1="72" x2="120" y2="266"/>
+        </g>
+        <g fill="#223148">
+          <rect x="42" y="88" width="62" height="9" rx="4"/>
+          <rect x="42" y="108" width="50" height="9" rx="4"/>
+          <rect x="42" y="128" width="58" height="9" rx="4"/>
+          <rect x="42" y="148" width="44" height="9" rx="4"/>
+          <rect x="42" y="168" width="56" height="9" rx="4"/>
+          <rect x="42" y="188" width="48" height="9" rx="4"/>
+        </g>
+        <rect x="136" y="88" width="104" height="62" rx="8" fill="#1b2635" stroke="#33506f"/>
+        <rect x="252" y="88" width="122" height="62" rx="8" fill="#1b2635" stroke="#33506f"/>
+        <rect x="136" y="164" width="238" height="10" rx="5" fill="#223148"/>
+        <rect x="136" y="184" width="200" height="10" rx="5" fill="#223148"/>
+        <rect x="136" y="212" width="86" height="26" rx="13" fill="url(#g1)"/>
+        <rect x="236" y="212" width="86" height="26" rx="13" fill="#1b2635" stroke="#33506f"/>
+        <path d="M168 210 L196 210 L196 200 L210 214 L196 228 L196 218 L168 218 Z" fill="#7ee0c3" opacity=".9"/>
+        <g stroke="#3fb6ff" stroke-width="2" stroke-linecap="round" opacity=".75">
+          <path d="M300 100 L308 108 M308 100 L300 108"/>
+        </g>
+        <circle cx="352" cy="132" r="10" fill="none" stroke="#7ee0c3" stroke-width="2" opacity=".8"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="layout" id="layoutRoot">
+
+    <!-- 左频道索引 -->
+    <aside class="side-left" aria-label="频道索引">
+      <h3>频道索引</h3>
+      <nav class="chan">
+        <a href="/#picks">系统工具 <em>326</em></a>
+        <a href="/#picks">图形设计 <em>184</em></a>
+        <a href="/#picks">影音播放 <em>142</em></a>
+        <a href="/#picks">办公效率 <em>211</em></a>
+        <a href="/#picks">游戏补丁 <em>168</em></a>
+        <a href="/#picks">开发工具 <em>97</em></a>
+        <a href="/#picks">安全防护 <em>88</em></a>
+        <a href="/#picks">驱动固件 <em>70</em></a>
+        <a href="/#updates">版本更新 <em>日更</em></a>
+        <a href="/#news">社区资讯 <em>周更</em></a>
+      </nav>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main">
+
+      <!-- 1 领域概览 -->
+      <section class="block" id="overview">
+        <div class="block-head"><span class="bar"></span><h2>软件资源与版本索引的构成</h2></div>
+        <p class="block-sub">从工具类型、版本形态到校验方式，先看清这个领域里到底有什么。</p>
+        <div class="overview">
+          <p>一个资源下载站的核心不是"下载按钮"，而是把软件按用途、版本和验证方式拆成可判断的条目。常见的软件资源大致分几类：<strong>系统工具</strong>（分区管理、卸载清理、启动盘制作）、<strong>图形设计</strong>（位图编辑、矢量绘制、批量压缩）、<strong>影音播放</strong>（本地播放器、转码工具、字幕匹配）、<strong>办公效率</strong>（文档处理、思维导图、剪贴板管理）、<strong>游戏补丁</strong>（汉化包、性能模组、兼容修正）、<strong>开发工具</strong>（代码编辑器、包管理器、接口调试）以及<strong>安全防护与驱动固件</strong>。</p>
+          <p>同一款软件往往存在多个版本形态：原版安装包、绿色免安装版、精简版、便携版，以及针对特定系统的补丁包。版本号、更新日期、支持的操作系统、是否附带校验值，这几项决定了条目能不能被放心使用。破解基地下载网在整理条目时，把<strong>版本号</strong>、<strong>文件大小</strong>、<strong>更新日期</strong>与<strong>校验值</strong>并列展示，避免只看到名称就误下旧版。</p>
+          <p>当前值得关注的方向有三个：一是便携版工具的占比在上升，2026 年下半年以来新增条目中约四成提供免安装形态；二是游戏补丁从"整包替换"转向"增量更新"，体积更小但需要核对基础版本；三是越来越多条目附带 SHA-256 校验值，方便下载后自行比对完整性。</p>
+        </div>
+      </section>
+
+      <!-- 2 精选资源 -->
+      <section class="block" id="picks">
+        <div class="block-head"><span class="bar"></span><h2>精选资源条目</h2></div>
+        <p class="block-sub">每一条都标注类型、版本与核对要点，按用途挑选即可。</p>
+        <div class="card-grid" id="pickGrid">
+
+          <article class="card" data-cat="系统工具">
+            <div class="card-img">
+              <img src="https://picsum.photos/seed/xtgj-fenqu01/400/300" width="400" height="300" loading="lazy" alt="磁盘分区管理工具界面示意封面">
+              <span class="card-badge">系统工具</span>
+            </div>
+            <div class="card-body">
+              <h3>分区助手 10.4 便携版</h3>
+              <p class="card-desc">支持无损调整分区大小、合并与拆分，便携版免安装可直接放在 U 盘运行，适合给旧笔记本扩容前做规划。</p>
+              <div class="tags"><span class="tag">磁盘分区</span><span class="tag">便携版</span><span class="tag">无损调整</span></div>
+              <div class="card-foot"><span>11-25 更新 · 18.6 MB</span><span class="score">4.7</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="图形设计">
+            <div class="card-img">
+              <img src="https://picsum.photos/seed/txsj-yasuo02/400/300" width="400" height="300" loading="lazy" alt="批量图片压缩工具界面封面">
+              <span class="card-badge">图形设计</span>
+            </div>
+            <div class="card-body">
+              <h3>批量图片压缩器 PicSlim 3.2</h3>
+              <p class="card-desc">支持 WebP、AVIF 输出与批量重命名，压缩前可预览体积变化，适合公众号配图和电商主图批量瘦身。</p>
+              <div class="tags"><span class="tag">图片压缩</span><span class="tag">WebP</span><span class="tag">批量处理</span></div>
+              <div class="card-foot"><span>11-24 更新 · 24.1 MB</span><span class="score">4.6</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="影音播放">
+            <div class="card-img">
+              <img src="https://picsum.photos/seed/yybf-bofang03/400/300" width="400" height="300" loading="lazy" alt="本地视频播放器字幕匹配功能封面">
+              <span class="card-badge">影音播放</span>
+            </div>
+            <div class="card-body">
+              <h3>本地播放器 Lumen 4.8</h3>
+              <p class="card-desc">内置字幕自动匹配与音轨切换，支持 HDR 直通与 4K 硬解，对老显卡也有兼容回退模式，适合组建家庭影院。</p>
+              <div class="tags"><span class="tag">本地播放</span><span class="tag">字幕匹配</span><span class="tag">HDR</span></div>
+              <div class="card-foot"><span>11-23 更新 · 62.4 MB</span><span class="score">4.8</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="办公效率">
+            <div class="card-img">
+              <img src="https://picsum.photos/seed/bggl-biji04/400/300" width="400" height="300" loading="lazy" alt="本地笔记与剪贴板管理工具封面">
+              <span class="card-badge">办公效率</span>
+            </div>
+            <div class="card-body">
+              <h3>剪贴板管家 ClipBox 2.9</h3>
+              <p class="card-desc">记录最近 500 条剪贴历史，支持固定常用片段与关键词检索，写文档时反复粘贴的模板可直接调用。</p>
+              <div class="tags"><span class="tag">剪贴板</span><span class="tag">文本模板</span><span class="tag">效率工具</span></div>
+              <div class="card-foot"><span>11-25 更新 · 9.8 MB</span><span class="score">4.5</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="游戏补丁">
+            <div class="card-img">
+              <img src="https://picsum.photos/seed/yxbd-hanhua05/400/300" width="400" height="300" loading="lazy" alt="角色扮演游戏汉化补丁安装说明封面">
+              <span class="card-badge">游戏补丁</span>
+            </div>
+            <div class="card-body">
+              <h3>《雾港纪事》汉化补丁 v1.3</h3>
+              <p class="card-desc">覆盖主线与支线全部文本，修正了 1.2 版中道具名重复的问题，安装前需确认游戏本体为 1.6.2 以上版本。</p>
+              <div class="tags"><span class="tag">汉化补丁</span><span class="tag">增量更新</span><span class="tag">RPG</span></div>
+              <div class="card-foot"><span>11-22 更新 · 46.2 MB</span><span class="score">4.9</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="开发工具">
+            <div class="card-img">
+              <img src="https://picsum.photos/seed/kfgj-jiekou06/400/300" width="400" height="300" loading="lazy" alt="接口调试工具请求面板封面">
+              <span class="card-badge">开发工具</span>
+            </div>
+            <div class="card-body">
+              <h3>接口调试器 ReqLab 2.4</h3>
+              <p class="card-desc">支持环境变量、批量请求与响应对比，可导出为 curl 命令，前端联调时比手工拼参数省事得多。</p>
+              <div class="tags"><span class="tag">接口调试</span><span class="tag">环境变量</span><span class="tag">curl 导出</span></div>
+              <div class="card-foot"><span>11-21 更新 · 88.0 MB</span><span class="score">4.6</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="安全防护">
+            <div class="card-img">
+              <img src="https://picsum.photos/seed/aqfh-jiaoyan07/400/300" width="400" height="300" loading="lazy" alt="文件校验值比对工具界面封面">
+              <span class="card-badge">安全防护</span>
+            </div>
+            <div class="card-body">
+              <h3>哈希校验器 HashCheck 1.8</h3>
+              <p class="card-desc">拖入文件即可计算 MD5、SHA-1 与 SHA-256，支持与站点给出的校验值直接比对，下载后先跑一遍再安装。</p>
+              <div class="tags"><span class="tag">SHA-256</span><span class="tag">完整性校验</span><span class="tag">轻量</span></div>
+              <div class="card-foot"><span>11-25 更新 · 3.2 MB</span><span class="score">4.7</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="驱动固件">
+            <div class="card-img">
+              <img src="https://picsum.photos/seed/qdgj-qudong08/400/300" width="400" height="300" loading="lazy" alt="驱动备份与还原工具操作界面封面">
+              <span class="card-badge">驱动固件</span>
+            </div>
+            <div class="card-body">
+              <h3>驱动备份器 DrvSave 5.1</h3>
+              <p class="card-desc">重装系统前把现有驱动打包成离线包，支持按设备分类导出，避免装完系统后网卡驱动缺失无法联网。</p>
+              <div class="tags"><span class="tag">驱动备份</span><span class="tag">离线安装</span><span class="tag">重装系统</span></div>
+              <div class="card-foot"><span>11-20 更新 · 15.4 MB</span><span class="score">4.4</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="系统工具">
+            <div class="card-img">
+              <img src="https://picsum.photos/seed/xtgj-qidong09/400/300" width="400" height="300" loading="lazy" alt="启动盘制作工具写入进度封面">
+              <span class="card-badge">系统工具</span>
+            </div>
+            <div class="card-body">
+              <h3>启动盘制作器 BootCraft 3.6</h3>
+              <p class="card-desc">支持 UEFI 与 Legacy 双模式写入，可选 FAT32 或 NTFS 分区方案，装系统前制作一次即可反复使用。</p>
+              <div class="tags"><span class="tag">启动盘</span><span class="tag">UEFI</span><span class="tag">系统安装</span></div>
+              <div class="card-foot"><span>11-19 更新 · 32.7 MB</span><span class="score">4.5</span></div>
+            </div>
+          </article>
+
+        </div>
+        <div class="no-result" id="pickEmpty">没有匹配的资源条目，试试更换关键词或清空筛选。</div>
+      </section>
+
+      <!-- 3 最新更新 -->
+      <section class="block" id="updates">
+        <div class="block-head"><span class="bar"></span><h2>最新更新与版本动态</h2></div>
+        <p class="block-sub">以 2026 年 11 月 25 日为基准的近期条目变动记录。</p>
+        <div class="feed-list">
+          <div class="feed-item"><time>今天 09:30</time><div><b>分区助手 10.4 便携版</b><span>修复了在 24H2 系统下识别动态磁盘失败的问题。</span></div></div>
+          <div class="feed-item"><time>今天 08:10</time><div><b>剪贴板管家 ClipBox 2.9</b><span>新增按应用区分剪贴历史，浏览器与文档可分开查看。</span></div></div>
+          <div class="feed-item"><time>昨天 21:40</time><div><b>哈希校验器 HashCheck 1.8</b><span>支持批量拖入文件夹并导出校验报告。</span></div></div>
+          <div class="feed-item"><time>昨天 16:05</time><div><b>批量图片压缩器 PicSlim 3.2</b><span>新增 AVIF 质量档位，压缩后体积平均再降 12%。</span></div></div>
+          <div class="feed-item"><time>11 月 23 日</time><div><b>本地播放器 Lumen 4.8</b><span>字幕匹配库扩容，中文简繁转换可手动切换。</span></div></div>
+          <div class="feed-item"><time>11 月 22 日</time><div><b>《雾港纪事》汉化补丁 v1.3</b><span>增量包已上线，需先安装 v1.2 基础补丁。</span></div></div>
+          <div class="feed-item"><time>11 月 21 日</time><div><b>接口调试器 ReqLab 2.4</b><span>响应对比支持高亮差异行，联调排错更快。</span></div></div>
+          <div class="feed-item"><time>11 月 20 日</time><div><b>驱动备份器 DrvSave 5.1</b><span>新增无线网卡驱动优先导出选项。</span></div></div>
+          <div class="feed-item"><time>11 月 18 日</time><div><b>启动盘制作器 BootCraft 3.6</b><span>修正部分主板识别不到 UEFI 启动项的问题。</span></div></div>
+          <div class="feed-item"><time>11 月 17 日</time><div><b>《铁轨尽头》性能模组 2.1</b><span>降低远景渲染开销，中端显卡帧率提升约 15%。</span></div></div>
+          <div class="feed-item"><time>11 月 15 日</time><div><b>矢量绘图工具 Vecta 7.3</b><span>新增 SVG 批量导出与图层命名规范检查。</span></div></div>
+          <div class="feed-item"><time>11 月 13 日</time><div><b>文档格式转换器 DocFlow 4.2</b><span>支持扫描件 OCR 后直接导出可编辑文本。</span></div></div>
+        </div>
+      </section>
+
+      <!-- 4 分类入口 -->
+      <section class="block" id="cats">
+        <div class="block-head"><span class="bar"></span><h2>按用途分类筛选</h2></div>
+        <p class="block-sub">点击分类可筛选上方精选条目，再次点击取消筛选。</p>
+        <p class="filter-note">当前筛选：<b id="filterLabel">全部</b></p>
+        <div class="cat-grid" id="catGrid">
+          <button class="cat-btn active" type="button" data-cat="all"><b>全部资源</b><span>浏览全部已索引条目</span></button>
+          <button class="cat-btn" type="button" data-cat="系统工具"><b>系统工具</b><span>分区、启动盘、卸载清理</span></button>
+          <button class="cat-btn" type="button" data-cat="图形设计"><b>图形设计</b><span>图片压缩、矢量绘制、批量处理</span></button>
+          <button class="cat-btn" type="button" data-cat="影音播放"><b>影音播放</b><span>本地播放、转码、字幕匹配</span></button>
+          <button class="cat-btn" type="button" data-cat="办公效率"><b>办公效率</b><span>剪贴板、文档处理、思维导图</span></button>
+          <button class="cat-btn" type="button" data-cat="游戏补丁"><b>游戏补丁</b><span>汉化包、性能模组、兼容修正</span></button>
+          <button class="cat-btn" type="button" data-cat="开发工具"><b>开发工具</b><span>接口调试、代码编辑、包管理</span></button>
+          <button class="cat-btn" type="button" data-cat="安全防护"><b>安全防护</b><span>哈希校验、权限管理、隐私清理</span></button>
+          <button class="cat-btn" type="button" data-cat="驱动固件"><b>驱动固件</b><span>驱动备份、固件升级、设备识别</span></button>
+        </div>
+      </section>
+
+      <!-- 5 深度解析 -->
+      <section class="block" id="deep">
+        <div class="block-head"><span class="bar"></span><h2>版本形态与判断维度解析</h2></div>
+        <p class="block-sub">同一款软件为什么有好几种包？怎么判断一个条目值不值得装。</p>
+        <div class="deep">
+          <h3>原版、绿色版与精简版的差别在哪</h3>
+          <p>同一个软件名后面常跟三种后缀，实际体验差别不小。<span class="hl">原版安装包</span>保留完整组件与安装向导，功能最全，但会写入注册表、创建服务，卸载后可能残留。<span class="hl">绿色免安装版</span>解压即用，配置写在同目录的 ini 或 json 文件里，适合放在 U 盘随身携带，缺点是部分依赖组件需要手动补齐。<span class="hl">精简版</span>则删掉了多语言包、更新模块或附加工具，体积能小一半以上，但如果你的使用场景需要这些被删掉的功能，就会遇到"点了没反应"。</p>
+          <p>判断方法很直接：先确认自己需不需要常驻后台、需不需要自动更新。如果只是偶尔用一次，便携版更省事；如果长期使用且依赖插件，原版更稳。</p>
+
+          <h3>补丁类条目的版本对应关系</h3>
+          <p>游戏补丁与汉化包最容易出错的地方，是补丁版本与本体版本不匹配。以《雾港纪事》为例，v1.3 汉化补丁要求本体在 1.6.2 以上，如果本体还是 1.5.x，装完会出现文本缺失或界面错位。这类条目在索引里必须同时标注"补丁版本"和"适用本体版本"两个字段，缺一不可。</p>
+          <ul>
+            <li>整包替换型：体积大，但不受本体版本限制，适合跨版本升级。</li>
+            <li>增量更新型：体积小，必须按顺序逐级安装，跳版会失败。</li>
+            <li>外挂加载型：不改动本体文件，通过启动器挂载，卸载最干净。</li>
+          </ul>
+
+          <h3>四类常见资源形态对照</h3>
+          <table class="compare">
+            <thead>
+              <tr><th>形态</th><th>体积</th><th>安装成本</th><th>适合场景</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>原版安装包</td><td>大</td><td>需向导安装</td><td>长期使用、依赖插件</td></tr>
+              <tr><td>便携免安装</td><td>中</td><td>解压即用</td><td>临时使用、U 盘携带</td></tr>
+              <tr><td>精简版</td><td>小</td><td>需向导安装</td><td>老机器、只用到核心功能</td></tr>
+              <tr><td>增量补丁</td><td>很小</td><td>覆盖指定目录</td><td>已有本体、只想升级</td></tr>
+            </tbody>
+          </table>
+
+          <h3>判断一个条目是否值得投入时间的三个维度</h3>
+          <p><span class="hl">第一看更新日期与版本号是否对应。</span>版本号高但更新日期停在半年前，往往意味着条目没有持续维护；反过来，日期很新但版本号没动，可能只是重新打包。</p>
+          <p><span class="hl">第二看是否提供校验值。</span>给出 SHA-256 的条目至少说明发布者愿意让人核对完整性，下载后花十几秒比对，能排除传输损坏或被替换的文件。</p>
+          <p><span class="hl">第三看说明文档的颗粒度。</span>只写"解压即用"的条目信息量很低；写清支持的系统版本、依赖运行库、已知问题的条目，通常维护者自己也在一线使用。</p>
+
+          <h3>下载与安装前后的核对清单</h3>
+          <ul>
+            <li>下载前：确认条目的适用系统与位数，32 位系统装不了 64 位程序。</li>
+            <li>下载后：先算哈希值，与页面给出的校验值逐位比对。</li>
+            <li>安装前：为便携版单独建目录，避免配置文件和系统目录混在一起。</li>
+            <li>安装后：检查是否被额外添加了开机启动项与浏览器插件。</li>
+            <li>卸载时：原版走卸载程序，便携版直接删目录，同时清理残留配置。</li>
+          </ul>
+          <p>把这些维度固定成习惯后，面对不断新增的条目就不会只凭名称和体积做判断，误装旧版或不匹配补丁的概率会明显下降。</p>
+        </div>
+      </section>
+
+      <!-- 6 体验指南 -->
+      <section class="block" id="guide">
+        <div class="block-head"><span class="bar"></span><h2>从哪看起：内容消费顺序</h2></div>
+        <p class="block-sub">按用途和投入成本排序，先解决眼下问题，再扩展工具箱。</p>
+        <div class="steps">
+          <div class="step"><b>先定用途，再挑类型</b><p>明确是要分区扩容、批量压图还是修游戏兼容，用途决定看哪一类条目，避免在无关分类里翻找。</p></div>
+          <div class="step"><b>优先看便携版试水</b><p>不确定是否长期使用时，先下载免安装版本，用完删目录即可，不会在系统里留下痕迹。</p></div>
+          <div class="step"><b>核对版本与本体匹配</b><p>补丁类条目先看"适用本体版本"，跳过这一步是安装失败最常见的原因。</p></div>
+          <div class="step"><b>比对校验值再运行</b><p>用哈希工具算出 SHA-256，与条目给出的值比对一致后再双击，多花十几秒换一份安心。</p></div>
+          <div class="step"><b>记录自己的常用清单</b><p>把反复使用的三到五个工具记下来，下次重装系统直接按清单恢复，不必重新筛选。</p></div>
+          <div class="step"><b>比较同类条目时看说明</b><p>同功能工具有多个时，优先选说明里写清依赖、已知问题和适用系统的那个。</p></div>
+        </div>
+      </section>
+
+      <!-- 7 FAQ -->
+      <section class="block faq" id="faq">
+        <div class="block-head"><span class="bar"></span><h2>常见问题</h2></div>
+        <p class="block-sub">围绕版本选择、补丁匹配与校验的六个高频疑问。</p>
+        <details>
+          <summary>便携版和安装版功能上有区别吗？</summary>
+          <div class="ans">核心功能通常一致，差别在系统集成层面。便携版不写注册表、不创建服务，因此右键菜单扩展、开机自启、文件关联这类功能往往需要手动开启或直接不支持。如果只是编辑文件、转换格式，便携版完全够用。</div>
+        </details>
+        <details>
+          <summary>汉化补丁装完出现乱码怎么办？</summary>
+          <div class="ans">先确认补丁版本与游戏本体版本是否匹配，版本错位是乱码的首要原因。其次检查系统区域设置中的非 Unicode 程序语言是否为中文简体，部分老游戏依赖这一项。若仍异常，可尝试用外挂加载型补丁替代覆盖型。</div>
+        </details>
+        <details>
+          <summary>增量补丁能不能跳版本直接装？</summary>
+          <div class="ans">一般不行。增量补丁只包含相邻两个版本之间的差异文件，跳过中间版本会导致文件缺失。正确做法是按 v1.1→v1.2→v1.3 的顺序逐级安装，或者直接下载整包替换型补丁。</div>
+        </details>
+        <details>
+          <summary>第一次接触这类资源站，从哪个条目开始比较稳妥？</summary>
+          <div class="ans">建议从哈希校验器这类小体积、功能单一的工具开始，先熟悉"下载—校验—运行"的完整流程，再逐步接触需要安装向导或涉及系统分区的工具，风险更可控。</div>
+        </details>
+        <details>
+          <summary>SHA-256 校验值对不上是什么原因？</summary>
+          <div class="ans">常见原因有三：下载过程被中断导致文件不完整；使用了带广告插件的下载器改写了文件；条目本身更新了文件但校验值未同步。前两种重新下载即可，第三种需要以条目最新更新日期为准。</div>
+        </details>
+        <details>
+          <summary>绿色软件放在 U 盘里换电脑还能直接用吗？</summary>
+          <div class="ans">多数可以，但要注意配置文件的路径写法。如果配置里写的是绝对路径，换一台电脑后盘符变化会导致设置丢失。建议在软件设置里改用相对路径，或首次运行时重新指定数据目录。</div>
+        </details>
+      </section>
+
+      <!-- 8 用户评论 -->
+      <section class="block" id="comments">
+        <div class="block-head"><span class="bar"></span><h2>社区评论</h2></div>
+        <p class="block-sub">来自实际使用者的反馈，包含中性评价。</p>
+        <div class="comments">
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#3fb6ff">林</span><b>林间有雾</b><time>11-25 10:12</time></div><p>分区助手便携版在旧笔记本上跑得很稳，调整分区没丢数据，就是第一次用要看清操作提示。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#7ee0c3">陈</span><b>陈默不默</b><time>11-25 09:04</time></div><p>PicSlim 的 AVIF 档位确实省空间，但部分老版本看图软件打不开，导出前最好确认接收方支持。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#ffb347">周</span><b>周末修图</b><time>11-24 22:31</time></div><p>Lumen 的字幕匹配挺准，冷门片也能找到，HDR 直通在我这台显示器上正常。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#ff6b6b">吴</span><b>吴钩霜雪</b><time>11-24 20:15</time></div><p>《雾港纪事》汉化补丁 v1.3 文本完整度比上一版好，但安装说明里本体版本要求写得很小，容易看漏。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#3fb6ff">赵</span><b>赵四桥</b><time>11-24 18:47</time></div><p>HashCheck 拖文件夹批量算哈希很实用，就是界面太朴素了，功能没问题。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#7ee0c3">孙</span><b>孙半仙</b><time>11-24 15:20</time></div><p>驱动备份器救了我一次，重装系统前忘了存网卡驱动，还好提前打包了。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#ffb347">李</span><b>李三醒</b><time>11-23 21:08</time></div><p>ReqLab 导出 curl 的功能好用，团队里统一请求格式省了不少沟通。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#ff6b6b">何</span><b>何以为家</b><time>11-23 19:33</time></div><p>BootCraft 写入速度一般，但兼容性不错，老主板也能识别到启动项。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#3fb6ff">郑</span><b>郑在输入</b><time>11-23 14:02</time></div><p>ClipBox 按应用区分历史这个更新很实用，写文档时不再翻到浏览器里复制的内容。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#7ee0c3">冯</span><b>冯唐易老</b><time>11-22 23:55</time></div><p>《铁轨尽头》性能模组在中端卡上确实有提升，但远景贴图质量略降，可以接受。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#ffb347">褚</span><b>褚时健行</b><time>11-22 20:11</time></div><p>希望精简版条目能标注具体删了哪些模块，现在只能下下来自己看目录。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#ff6b6b">卫</span><b>卫子夫</b><time>11-22 17:26</time></div><p>校验值这个做法值得推广，比只写"安全无毒"有说服力多了。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#3fb6ff">蒋</span><b>蒋道理</b><time>11-21 22:40</time></div><p>接口调试器体积偏大，功能是全，但如果只做简单请求有点重。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#7ee0c3">沈</span><b>沈书言</b><time>11-21 16:18</time></div><p>DocFlow 的扫描件 OCR 识别率还行，手写体就不太行了，适合印刷体文件。</p></div>
+        </div>
+      </section>
+
+      <!-- 9 相关资讯 -->
+      <section class="block" id="news">
+        <div class="block-head"><span class="bar"></span><h2>相关资讯</h2></div>
+        <p class="block-sub">近期与资源索引、版本维护相关的具体动态。</p>
+        <div class="news-list">
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/zixun-jiaoyan01/600/400" width="600" height="400" loading="lazy" alt="文件校验值展示规范讨论配图">
+            <div>
+              <h3>校验值展示成为资源条目标配</h3>
+              <time>2026-11-25</time>
+              <p>本周新增的 48 条记录中，41 条附带 SHA-256 校验值，比例较上月提升近两成。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/zixun-buding02/600/400" width="600" height="400" loading="lazy" alt="游戏补丁增量更新讨论配图">
+            <div>
+              <h3>增量补丁逐步替代整包替换</h3>
+              <time>2026-11-23</time>
+              <p>多款独立游戏的汉化与性能模组改为增量发布，安装顺序说明成为条目必备字段。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/zixun-bianxie03/600/400" width="600" height="400" loading="lazy" alt="便携版工具使用场景配图">
+            <div>
+              <h3>便携版工具占比升至四成</h3>
+              <time>2026-11-21</time>
+              <p>2026 年下半年新增条目中，免安装形态占比明显上升，U 盘携带场景需求增加。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/zixun-qudong04/600/400" width="600" height="400" loading="lazy" alt="驱动备份工具更新配图">
+            <div>
+              <h3>驱动备份工具新增无线网卡优先导出</h3>
+              <time>2026-11-20</time>
+              <p>DrvSave 5.1 版本针对重装系统后无法联网的常见问题，调整了导出顺序。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/zixun-zimian05/600/400" width="600" height="400" loading="lazy" alt="本地播放器字幕匹配更新配图">
+            <div>
+              <h3>播放器字幕匹配库扩容</h3>
+              <time>2026-11-18</time>
+              <p>Lumen 4.8 补充了冷门语种字幕条目，简繁转换改为可手动切换。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/zixun-jianrong06/600/400" width="600" height="400" loading="lazy" alt="系统兼容性修正讨论配图">
+            <div>
+              <h3>24H2 系统兼容修正集中发布</h3>
+              <time>2026-11-15</time>
+              <p>多个系统工具在本月发布兼容更新，动态磁盘识别与启动项写入问题集中修复。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 10 相关推荐 -->
+      <section class="block" id="related">
+        <div class="block-head"><span class="bar"></span><h2>延伸方向推荐</h2></div>
+        <p class="block-sub">按内容方向延伸，覆盖工具之外的相关主题。</p>
+        <div class="tag-index">
+          <a href="/#deep">绿色软件与注册表残留 <em>解析</em></a>
+          <a href="/#deep">增量补丁安装顺序 <em>解析</em></a>
+          <a href="/#guide">SHA-256 校验流程 <em>指南</em></a>
+          <a href="/#picks">便携版工具清单 <em>条目</em></a>
+          <a href="/#updates">24H2 兼容修复记录 <em>动态</em></a>
+          <a href="/#faq">老游戏乱码排查 <em>问答</em></a>
+          <a href="/#news">驱动离线包制作 <em>资讯</em></a>
+          <a href="/#deep">精简版取舍判断 <em>解析</em></a>
+        </div>
+      </section>
+
+      <!-- 11 时间线 -->
+      <section class="block" id="timeline">
+        <div class="block-head"><span class="bar"></span><h2>近期条目时间线</h2></div>
+        <p class="block-sub">按时间顺序回顾本月关键条目的上线与修订。</p>
+        <ul class="timeline">
+          <li><b>哈希校验器 HashCheck 1.8 上线</b><time>11-25</time><span>支持批量文件夹校验并导出报告。</span></li>
+          <li><b>分区助手 10.4 便携版修订</b><time>11-25</time><span>修复动态磁盘识别失败问题。</span></li>
+          <li><b>剪贴板管家 ClipBox 2.9 更新</b><time>11-25</time><span>新增按应用区分剪贴历史。</span></li>
+          <li><b>批量图片压缩器 PicSlim 3.2</b><time>11-24</time><span>增加 AVIF 质量档位选择。</span></li>
+          <li><b>《雾港纪事》汉化补丁 v1.3</b><time>11-22</time><span>增量包发布，修正道具名重复。</span></li>
+          <li><b>接口调试器 ReqLab 2.4</b><time>11-21</time><span>响应差异高亮，便于联调排错。</span></li>
+          <li><b>驱动备份器 DrvSave 5.1</b><time>11-20</time><span>无线网卡驱动优先导出。</span></li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- 右辅助栏 -->
+    <aside class="side-right" aria-label="辅助信息">
+      <div class="panel">
+        <h3>本周下载热度榜</h3>
+        <ol class="rank-list">
+          <li><div><a href="/#picks">分区助手 10.4 便携版</a><span class="meta">系统工具 · 4.7 分</span></div></li>
+          <li><div><a href="/#picks">本地播放器 Lumen 4.8</a><span class="meta">影音播放 · 4.8 分</span></div></li>
+          <li><div><a href="/#picks">批量图片压缩器 PicSlim 3.2</a><span class="meta">图形设计 · 4.6 分</span></div></li>
+          <li><div><a href="/#picks">哈希校验器 HashCheck 1.8</a><span class="meta">安全防护 · 4.7 分</span></div></li>
+          <li><div><a href="/#picks">剪贴板管家 ClipBox 2.9</a><span class="meta">办公效率 · 4.5 分</span></div></li>
+          <li><div><a href="/#picks">《雾港纪事》汉化补丁 v1.3</a><span class="meta">游戏补丁 · 4.9 分</span></div></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>实时更新</h3>
+        <ul class="update-feed">
+          <li><time>09:30</time>分区助手便携版修复动态磁盘识别</li>
+          <li><time>08:10</time>ClipBox 新增按应用区分历史</li>
+          <li><time>昨天</time>HashCheck 支持批量文件夹校验</li>
+          <li><time>11-23</time>Lumen 字幕库扩容</li>
+          <li><time>11-22</time>《雾港纪事》增量补丁上线</li>
+          <li><time>11-20</time>DrvSave 新增网卡优先导出</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>校验提醒</h3>
+        <p style="font-size:13px;color:var(--text-3);margin:0;line-height:1.8">下载完成后先用哈希工具比对 SHA-256，一致再运行。校验值对不上时优先重新下载，不要直接双击。</p>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- 页尾 -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="brand" style="margin-bottom:12px">
+          <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="31" height="31" rx="9" stroke="#3fb6ff" stroke-width="1.6"/>
+            <path d="M11 22.5V13l6 4.2L23 13v9.5" stroke="#7ee0c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-text"><b>破解基地下载网</b><span>RESOURCE ARCHIVE</span></span>
+        </div>
+        <p>聚焦软件资源、补丁版本与工具合集的索引整理，提供分类浏览、版本对照、校验说明与社区使用反馈。</p>
+      </div>
+      <div>
+        <h4>资源分类</h4>
+        <ul>
+          <li><a href="/#picks">系统工具</a></li>
+          <li><a href="/#picks">图形设计</a></li>
+          <li><a href="/#picks">影音播放</a></li>
+          <li><a href="/#picks">办公效率</a></li>
+          <li><a href="/#picks">游戏补丁</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容栏目</h4>
+        <ul>
+          <li><a href="/#updates">更新动态</a></li>
+          <li><a href="/#deep">深度解析</a></li>
+          <li><a href="/#guide">体验指南</a></li>
+          <li><a href="/#faq">常见问题</a></li>
+          <li><a href="/#news">相关资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>社区</h4>
+        <ul>
+          <li><a href="/#comments">用户评论</a></li>
+          <li><a href="/#timeline">条目时间线</a></li>
+          <li><a href="/#related">延伸方向</a></li>
+          <li><a href="/#overview">站内概览</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 破解基地下载网 · 内容为资源索引与使用讨论，不提供授权与担保。</span>
+      <span>条目信息以页面标注的更新日期为准 · 最后更新 2026-11-25</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var grid = document.getElementById('pickGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var catBtns = Array.prototype.slice.call(document.querySelectorAll('.cat-btn'));
+  var filterLabel = document.getElementById('filterLabel');
+  var empty = document.getElementById('pickEmpty');
+  var searchInput = document.getElementById('siteSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var currentCat = 'all';
+
+  function apply(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat') || '';
+      var text = card.textContent.toLowerCase();
+      var okCat = currentCat === 'all' || cat === currentCat;
+      var okText = !q || text.indexOf(q) !== -1;
+      var show = okCat && okText;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    empty.style.display = shown === 0 ? 'block' : 'none';
+    if(q){
+      filterLabel.textContent = (currentCat === 'all' ? '全部' : currentCat) + ' · 搜索“' + searchInput.value.trim() + '”';
+    }else{
+      filterLabel.textContent = currentCat === 'all' ? '全部' : currentCat;
+    }
+  }
+
+  catBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      currentCat = btn.getAttribute('data-cat');
+      catBtns.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      apply();
+      document.getElementById('picks').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  searchBtn.addEventListener('click', function(){
+    apply();
+    document.getElementById('picks').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); apply(); document.getElementById('picks').scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+  searchInput.addEventListener('input', apply);
+})();
+</script>
+
+</body>
+                </html>
